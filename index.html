@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20352d">
+<title>21 Günlük Spor Planım</title>
+<style>
+:root{--bg:#f4f5f1;--card:#fff;--ink:#20352d;--muted:#68756e;--accent:#527b65;--line:#e2e8e2;--soft:#eaf0eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--ink);color:#fff;padding:32px 20px 26px}header .wrap,main{max-width:980px;margin:auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#c8d8cd;font-weight:700}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;margin:8px 0}
+header p{color:#d7e2da;max-width:650px;margin:10px 0 0}
+main{padding:22px 16px 56px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-4px}
+.stat,.panel,.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat strong{display:block;font-size:1.35rem}.stat span{color:var(--muted);font-size:.82rem}
+section{margin-top:24px}h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0}
+.muted{color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f0dfb8;padding:14px 16px;border-radius:14px;color:#5e4c28}
+.progress-wrap{height:10px;background:#e7ece7;border-radius:20px;overflow:hidden;margin:10px 0 6px}
+.progress{height:100%;width:0;background:var(--accent);transition:width .2s}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.day-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{background:var(--soft);color:var(--accent);border-radius:30px;padding:4px 9px;font-size:.75rem;font-weight:700;white-space:nowrap}
+ul{padding-left:20px;margin:12px 0}.exercise{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.exercise:last-child{border:0}.exercise span:last-child{font-weight:650;white-space:nowrap}
+.checkline{display:flex;gap:9px;align-items:center;margin-top:12px;font-weight:650}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+.week-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:10px;font:inherit;cursor:pointer}
+button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden}
+td,th{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+.meal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.meal{background:#fff;border:1px solid var(--line);padding:13px;border-radius:12px}.meal b{display:block}
+footer{color:var(--muted);font-size:.85rem;margin-top:28px}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.days,.meal-grid{grid-template-columns:1fr}.stat{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Kişisel antrenman takipçisi · 3 hafta</div>
+<h1>21 Günlük Spor Planım</h1>
+<p>09.30 antrenman saati · Haftada 5 gün · Kuvvet, kardiyo ve sürdürülebilir yağ kaybı odağı.</p>
+</div></header>
+<main>
+<div class="stats">
+<div class="stat"><strong>167 cm</strong><span>Boy</span></div>
+<div class="stat"><strong>65 kg</strong><span>Başlangıç kilosu</span></div>
+<div class="stat"><strong>09.30</strong><span>Antrenman saati</span></div>
+<div class="stat"><strong>15</strong><span>Planlı antrenman</span></div>
+</div>
+<section class="notice"><b>Gerçekçi hedef:</b> Mevcut boy ve kilonla beden kitle indeksin yaklaşık 23,3. Üç haftada 3–5 kg vermeyi zorlamak yerine yağ kaybı, kası koruma, kondisyon ve alışkanlık kazanımına odaklan. Hızlı kilo kaybı hedefleme.</section>
+<section class="panel">
+<h2>İlerleme</h2><div><b id="count">0 / 15</b> antrenman tamamlandı</div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="muted" id="message">İlk antrenmanını tamamladığında ilerlemen burada görünecek.</div>
+</section>
+<section>
+<h2>Haftalık program</h2>
+<div class="week-tabs" role="tablist">
+<button class="active" data-week="1">1. hafta</button><button data-week="2">2. hafta</button><button data-week="3">3. hafta</button>
+</div>
+<div class="days" id="days"></div>
+</section>
+<section class="panel">
+<h2>Haftalara göre ilerleme</h2>
+<table><thead><tr><th>Dönem</th><th>Kuvvet</th><th>Kardiyo</th></tr></thead>
+<tbody><tr><td>1. hafta</td><td>2 set, hafif ağırlık</td><td>25–30 dk</td></tr><tr><td>2. hafta</td><td>2–3 set</td><td>30–35 dk</td></tr><tr><td>3. hafta</td><td>3 set; form iyiyse küçük ağırlık artışı</td><td>35–40 dk</td></tr></tbody></table>
+<p class="muted">İlerlemeyi yalnızca ağırlık artırarak yapma. Önce hareket tekniğinin rahat ve kontrollü olduğundan emin ol. Setler arasında 60–90 saniye dinlen.</p>
+</section>
+<section>
+<h2>Beslenme için pratik çerçeve</h2>
+<div class="meal-grid">
+<div class="meal"><b>08.45 · Spor öncesi</b><span class="muted">Aç hissediyorsan küçük muz veya yoğurt; su.</span></div>
+<div class="meal"><b>10.45 · Kahvaltı</b><span class="muted">2 yumurta, peynir, yeşillik ve 1 dilim tam tahıllı ekmek.</span></div>
+<div class="meal"><b>13.30 · Öğle</b><span class="muted">Tavuk/balık/baklagil, salata ve ölçülü bulgur veya benzeri karbonhidrat.</span></div>
+<div class="meal"><b>16.30 · Ara öğün</b><span class="muted">Kefir veya yoğurt ve meyve.</span></div>
+<div class="meal"><b>19.00 · Akşam</b><span class="muted">Protein kaynağı, sebze ve yoğurt.</span></div>
+<div class="meal"><b>Gün boyunca</b><span class="muted">Susuz kalma; su ihtiyacını hava, terleme ve aktiviteye göre ayarla.</span></div>
+</div>
+<p class="muted">Genel protein hedefi yaklaşık 80–100 g/gün olabilir; böbrek hastalığı veya protein kısıtlaması varsa kişisel sağlık önerisi gerekir. Çok düşük kalorili diyet uygulama.</p>
+</section>
+<section class="panel">
+<h2>Takip notları</h2>
+<ul>
+<li>Tartıyı haftada 2–3 sabah, benzer koşullarda değerlendir; tek ölçüme takılma.</li>
+<li>Bel ve kalça çevreni başlangıçta ve 3. haftanın sonunda ölç.</li>
+<li>Uyku, enerji, kondisyon ve kullandığın ağırlıkları da not et.</li>
+<li>Keskin ağrı, baş dönmesi veya olağandışı nefes darlığında antrenmanı durdur.</li>
+</ul>
+</section>
+<footer>Bu plan genel egzersiz rehberidir; tıbbi değerlendirme yerine geçmez. Uzun aradan sonra hafif başla, hareketleri doğru teknikle yap ve gerekirse salon eğitmeninden form kontrolü iste. Tamamlanan antrenmanlar bu tarayıcıda saklanır.</footer>
+</main>
+<script>
+const workouts=[
+ {day:"Pazartesi",name:"Alt vücut + kalça",time:"55 dk",type:"strength",items:[["Leg Press","2 × 12"],["Goblet Squat","2 × 12"],["Leg Curl","2 × 12"],["Hip Thrust","2 × 12"],["Hip Abduction","2 × 15"],["Plank","2 × 20 sn"]]},
+ {day:"Salı",name:"Kardiyo + karın",time:"45 dk",type:"cardio",items:[["Yürüyüş bandı","20 dk"],["Eliptik","10 dk"],["Dead Bug","2 × 10"],["Bird Dog","2 × 10"],["Crunch","2 × 12"]]},
+ {day:"Çarşamba",name:"Üst vücut + merkez bölge",time:"50 dk",type:"strength",items:[["Lat Pulldown","2 × 12"],["Seated Row","2 × 12"],["Chest Press","2 × 12"],["Shoulder Press","2 × 10"],["Triceps Pushdown","2 × 12"],["Dumbbell Biceps Curl","2 × 12"],["Plank","2 × 20 sn"]]},
+ {day:"Perşembe",name:"Kardiyo + esneme",time:"45 dk",type:"cardio",items:[["Tempolu yürüyüş veya bisiklet","25 dk"],["Eliptik","10 dk"],["Esneme","10 dk"]]},
+ {day:"Cuma",name:"Tüm vücut + kalça",time:"55 dk",type:"strength",items:[["Dumbbell Romanian Deadlift","2 × 12"],["Step Up","2 × 10 / bacak"],["Glute Kickback","2 × 12 / bacak"],["Chest Press","2 × 12"],["Lateral Raise","2 × 12"],["Seated Row","2 × 12"],["Dead Bug","2 × 10"]]}
+];
+let currentWeek=1;
+const key="spor-plan-21-gun-v1";
+let completed=JSON.parse(localStorage.getItem(key)||"[]");
+function render(){
+ const days=document.getElementById("days");days.innerHTML="";
+ workouts.forEach((w,i)=>{
+  const id=`w${currentWeek}-d${i}`,done=completed.includes(id);
+  const card=document.createElement("article");card.className="day";
+  card.innerHTML=`<div class="day-head"><div><div class="muted" style="font-size:.82rem">${w.day}</div><h3>${w.name}</h3></div><span class="tag">${w.time}</span></div><ul>${w.items.map(x=>`<li class="exercise"><span>${x[0]}</span><span>${x[1]}</span></li>`).join("")}</ul><label class="checkline"><input type="checkbox" ${done?"checked":""} aria-label="${w.day} antrenmanını tamamlandı işaretle"><span>${done?"Tamamlandı":"Antrenmanı tamamladım"}</span></label>`;
+  card.querySelector("input").addEventListener("change",e=>{if(e.target.checked){if(!completed.includes(id))completed.push(id)}else{completed=completed.filter(x=>x!==id)}localStorage.setItem(key,JSON.stringify(completed));renderProgress();e.target.nextElementSibling.textContent=e.target.checked?"Tamamlandı":"Antrenmanı tamamladım"});
+  days.appendChild(card);
+ });
+ document.querySelectorAll("[data-week]").forEach(b=>b.classList.toggle("active",Number(b.dataset.week)===currentWeek));
+}
+function renderProgress(){
+ const n=completed.length;document.getElementById("count").textContent=`${n} / 15`;
+ document.getElementById("progress").style.width=`${Math.min(n/15*100,100)}%`;
+ document.getElementById("message").textContent=n===15?"Harika! 21 günlük planın tamamlandı. Gelişimini değerlendir.":n===0?"İlk antrenmanını tamamladığında ilerlemen burada görünecek.":`Güzel ilerleme — ${15-n} antrenman kaldı.`;
+}
+document.querySelectorAll("[data-week]").forEach(b=>b.addEventListener("click",()=>{currentWeek=Number(b.dataset.week);render()}));
+render();renderProgress();
+</script>
+</body></html>
